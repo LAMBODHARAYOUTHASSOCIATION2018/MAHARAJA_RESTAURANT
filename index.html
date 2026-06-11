@@ -1,0 +1,2447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maharaja Kitchen | Luxury Indian Fine Dining</title>
+  <meta name="description" content="Experience royal Indian gastronomy at Maharaja Kitchen. Exquisite spices, heritage recipes, and luxurious ambiance. Reserve your table today.">
+  
+  <!-- Premium Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    /* ==========================================
+       DESIGN SYSTEM & CORE STYLES
+       ========================================== */
+    :root {
+      --bg-primary: #070605;
+      --bg-secondary: #12100e;
+      --bg-tertiary: #1b1814;
+      --bg-glass: rgba(18, 16, 14, 0.75);
+      --bg-glass-heavy: rgba(10, 9, 8, 0.9);
+      
+      --gold: #d4af37;
+      --gold-dark: #aa841c;
+      --gold-light: #f3e5ab;
+      --gold-glow: rgba(212, 175, 55, 0.4);
+      --border-gold: rgba(212, 175, 55, 0.15);
+      --border-gold-hover: rgba(212, 175, 55, 0.4);
+      
+      --saffron: #ff7a00;
+      --saffron-glow: rgba(255, 122, 0, 0.3);
+      
+      --text-primary: #f8f6f0;
+      --text-secondary: #b5a687;
+      --text-muted: #7d735e;
+      
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Montserrat', sans-serif;
+      --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    /* Reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    /* Custom Selection & Scrollbar */
+    ::selection {
+      background-color: var(--gold);
+      color: var(--bg-primary);
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--gold-dark);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--gold);
+    }
+    /* Utility Classes */
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 1rem;
+      position: relative;
+      color: var(--text-primary);
+    }
+    .section-title span {
+      color: var(--gold);
+      position: relative;
+    }
+    .section-subtitle {
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+    .title-separator {
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0.5rem auto 3rem auto;
+      position: relative;
+    }
+    .title-separator::after {
+      content: '';
+      position: absolute;
+      top: -3px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 8px;
+      height: 8px;
+      background-color: var(--gold);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--gold);
+    }
+    /* Premium Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 1rem 2.25rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 0;
+      transition: var(--transition-smooth);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: var(--bg-primary);
+      border: 1px solid var(--gold);
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+    }
+    .btn-gold::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: 0.5s;
+    }
+    .btn-gold:hover::before {
+      left: 100%;
+    }
+    .btn-gold:hover {
+      box-shadow: 0 6px 25px var(--gold-glow);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-gold);
+    }
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      box-shadow: inset 0 0 10px rgba(212, 175, 55, 0.1), 0 0 15px rgba(212, 175, 55, 0.1);
+      transform: translateY(-2px);
+    }
+    /* Scroll Reveal Base */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* ==========================================
+       STICKY GLASSMORPHISM NAVBAR
+       ========================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 90px;
+      z-index: 1000;
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-gold);
+      transition: var(--transition-smooth);
+    }
+    .navbar.scrolled {
+      height: 75px;
+      background: var(--bg-glass-heavy);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+    .logo-icon {
+      color: var(--gold);
+      width: 36px;
+      height: 36px;
+      filter: drop-shadow(0 0 8px var(--gold-glow));
+    }
+    .logo-text {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .logo-text span {
+      color: var(--gold);
+    }
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2.5rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      position: relative;
+      padding: 0.5rem 0;
+      transition: var(--transition-smooth);
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+      transition: var(--transition-smooth);
+    }
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    .nav-links a.active {
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .nav-links a.active::after {
+      width: 100%;
+    }
+    /* Actions */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .nav-btn {
+      padding: 0.75rem 1.5rem;
+      font-size: 0.75rem;
+    }
+    /* Hamburger Menu */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 26px;
+      height: 18px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      z-index: 1010;
+    }
+    .hamburger span {
+      width: 100%;
+      height: 2px;
+      background-color: var(--text-primary);
+      transition: var(--transition-smooth);
+      transform-origin: left center;
+    }
+    /* Mobile Sidebar */
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 300px;
+      height: 100vh;
+      background: var(--bg-glass-heavy);
+      backdrop-filter: blur(20px);
+      border-left: 1px solid var(--border-gold);
+      z-index: 1005;
+      display: flex;
+      flex-direction: column;
+      padding: 8rem 2rem 2rem 2rem;
+      transition: right 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .mobile-menu.open {
+      right: 0;
+    }
+    .mobile-nav-links {
+      display: flex;
+      flex-direction: column;
+      list-style: none;
+      gap: 2rem;
+      margin-bottom: auto;
+    }
+    .mobile-nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      transition: var(--transition-smooth);
+      display: block;
+    }
+    .mobile-nav-links a:hover,
+    .mobile-nav-links a.active {
+      color: var(--gold);
+      padding-left: 10px;
+    }
+    /* Hamburger Active Animations */
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(2px, -2px);
+      background-color: var(--gold);
+    }
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(2px, 2px);
+      background-color: var(--gold);
+    }
+    /* ==========================================
+       HERO SECTION
+       ========================================== */
+    .hero {
+      min-height: 100vh;
+      padding-top: 120px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background: radial-gradient(circle at 70% 30%, var(--saffron-glow) 0%, transparent 50%),
+                  radial-gradient(circle at 10% 80%, rgba(212, 175, 55, 0.05) 0%, transparent 40%);
+      overflow: hidden;
+    }
+    /* Decorative Backdrops */
+    .hero-mandala-bg {
+      position: absolute;
+      right: -10%;
+      top: 5%;
+      width: 60%;
+      opacity: 0.03;
+      pointer-events: none;
+      animation: rotateSlow 120s linear infinite;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 4rem;
+      align-items: center;
+      width: 100%;
+    }
+    .hero-content {
+      z-index: 2;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid var(--border-gold);
+      background: rgba(212, 175, 55, 0.05);
+      padding: 0.5rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+    }
+    .hero-badge i {
+      color: var(--gold);
+      filter: drop-shadow(0 0 4px var(--gold-glow));
+    }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 5.5vw, 5rem);
+      line-height: 1.1;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      letter-spacing: -1px;
+    }
+    .hero-title span {
+      display: block;
+      color: var(--gold);
+      font-style: italic;
+      font-weight: 400;
+      background: linear-gradient(90deg, var(--gold-light), var(--gold), var(--saffron));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-desc {
+      font-size: clamp(1rem, 1.2vw, 1.25rem);
+      color: var(--text-secondary);
+      margin-bottom: 3rem;
+      max-width: 580px;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 1.5rem;
+    }
+    .hero-image-wrapper {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-image-glow {
+      position: absolute;
+      width: 110%;
+      height: 110%;
+      background: radial-gradient(circle, var(--saffron-glow) 0%, transparent 60%);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hero-img-frame {
+      position: relative;
+      z-index: 1;
+      border: 2px solid var(--border-gold);
+      padding: 1.5rem;
+      background: rgba(18, 16, 14, 0.4);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      border-radius: 50% 50% 0 0;
+      overflow: hidden;
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+    .hero-img {
+      width: 100%;
+      max-width: 460px;
+      height: auto;
+      object-fit: cover;
+      border-radius: 50% 50% 0 0;
+      filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+    }
+    .hero-decor-badge {
+      position: absolute;
+      bottom: 10%;
+      left: -5%;
+      background: var(--bg-glass-heavy);
+      border: 1px solid var(--border-gold);
+      backdrop-filter: blur(10px);
+      padding: 1.25rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      z-index: 3;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .hero-decor-badge .decor-circle {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+    }
+    .hero-decor-badge h4 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--gold);
+      line-height: 1.2;
+    }
+    .hero-decor-badge p {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text-secondary);
+    }
+    /* Keyframes */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+    @keyframes rotateSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    /* ==========================================
+       ABOUT/HERITAGE SECTION
+       ========================================== */
+    .about {
+      padding: 8rem 0;
+      background-color: var(--bg-secondary);
+      position: relative;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-images {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: repeat(12, 1fr);
+      height: 520px;
+      position: relative;
+    }
+    .about-img-box {
+      border: 2px solid var(--border-gold);
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    }
+    .about-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+    .about-img-box:hover img {
+      transform: scale(1.1);
+    }
+    .about-img-box.img1 {
+      grid-column: 1 / 8;
+      grid-row: 1 / 9;
+      z-index: 2;
+    }
+    .about-img-box.img2 {
+      grid-column: 6 / 13;
+      grid-row: 5 / 13;
+      z-index: 1;
+      border-color: var(--gold-dark);
+    }
+    .about-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .about-history {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-style: italic;
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      border-left: 3px solid var(--gold);
+      padding-left: 1.5rem;
+    }
+    .about-p {
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      width: 100%;
+      margin-top: 1.5rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.1);
+      padding-top: 2rem;
+    }
+    .stat-card h3 {
+      font-family: var(--font-serif);
+      font-size: 2.5rem;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .stat-card p {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+    /* ==========================================
+       BENTO-STYLE GRID SHOWCASE
+       ========================================== */
+    .showcase {
+      padding: 8rem 0;
+      background-color: var(--bg-primary);
+      position: relative;
+    }
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 260px;
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .bento-card {
+      position: relative;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-gold);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2.5rem;
+      transition: var(--transition-smooth);
+      cursor: pointer;
+    }
+    .bento-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to top, rgba(7, 6, 5, 0.95) 0%, rgba(7, 6, 5, 0.4) 60%, transparent 100%);
+      z-index: 1;
+    }
+    .bento-card img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      z-index: 0;
+    }
+    .bento-card:hover img {
+      transform: scale(1.08);
+    }
+    .bento-card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.15);
+    }
+    .bento-content {
+      position: relative;
+      z-index: 2;
+    }
+    .bento-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .bento-title {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+    .bento-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: var(--transition-smooth);
+      max-height: 0;
+      overflow: hidden;
+    }
+    .bento-card:hover .bento-desc {
+      opacity: 1;
+      transform: translateY(0);
+      max-height: 80px;
+      margin-top: 0.5rem;
+    }
+    /* Bento Spans */
+    .bento-card.col-2 {
+      grid-column: span 2;
+    }
+    .bento-card.row-2 {
+      grid-row: span 2;
+    }
+    /* ==========================================
+       MODERN MENU SECTION (3D TILT CARDS)
+       ========================================== */
+    .menu-section {
+      padding: 8rem 0;
+      background-color: var(--bg-secondary);
+      position: relative;
+    }
+    /* Menu Filters */
+    .menu-filters {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      list-style: none;
+      margin-bottom: 4rem;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--border-gold);
+      padding: 0.75rem 2rem;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      background-color: var(--gold);
+      border-color: var(--gold);
+      color: var(--bg-primary);
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+    }
+    /* Menu Cards Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    /* 3D Tilt Card Base Container */
+    .tilt-card-container {
+      perspective: 1000px;
+    }
+    .menu-card {
+      position: relative;
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-gold);
+      padding: 1.5rem;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      cursor: pointer;
+    }
+    .menu-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(212, 175, 55, 0.08) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+    .menu-card:hover::after {
+      opacity: 1;
+    }
+    .menu-card:hover {
+      border-color: var(--border-gold-hover);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(212, 175, 55, 0.05);
+    }
+    .menu-card-image {
+      position: relative;
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+      transform: translateZ(20px);
+    }
+    .menu-card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .menu-card:hover .menu-card-image img {
+      transform: scale(1.06);
+    }
+    .menu-card-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background-color: var(--gold);
+      color: var(--bg-primary);
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      padding: 0.35rem 0.75rem;
+      z-index: 3;
+    }
+    .menu-card-details {
+      transform: translateZ(30px);
+    }
+    .menu-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.5rem;
+    }
+    .menu-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    .menu-card-price {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .menu-card-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+      min-height: 45px;
+    }
+    .menu-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(212, 175, 55, 0.1);
+      padding-top: 1rem;
+    }
+    .menu-card-rating {
+      display: flex;
+      gap: 0.25rem;
+      color: var(--gold);
+      font-size: 0.8rem;
+    }
+    .add-to-cart {
+      background: transparent;
+      border: none;
+      color: var(--gold);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: var(--transition-smooth);
+    }
+    .add-to-cart:hover {
+      color: var(--text-primary);
+    }
+    /* ==========================================
+       BRANCH LOCATIONS SECTION
+       ========================================== */
+    .branches {
+      padding: 8rem 0;
+      background-color: var(--bg-primary);
+      position: relative;
+    }
+    .branches-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.5rem;
+      margin-top: 2rem;
+    }
+    .branch-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-gold);
+      padding: 3rem 2rem;
+      transition: var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+    .branch-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--gold), var(--saffron));
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .branch-card:hover::before {
+      transform: scaleY(1);
+    }
+    .branch-card:hover {
+      border-color: var(--border-gold-hover);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+      transform: translateY(-8px);
+    }
+    .branch-city {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+    .branch-info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    .branch-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+    .branch-info-item i {
+      color: var(--gold);
+      flex-shrink: 0;
+      margin-top: 0.2rem;
+      width: 18px;
+      height: 18px;
+    }
+    .branch-btn {
+      width: 100%;
+      font-size: 0.75rem;
+      letter-spacing: 1.5px;
+    }
+    /* ==========================================
+       CUSTOMER TESTIMONIALS SECTION
+       ========================================== */
+    .testimonials {
+      padding: 8rem 0;
+      background-color: var(--bg-secondary);
+      position: relative;
+      overflow: hidden;
+    }
+    .testimonials::before {
+      content: '“';
+      position: absolute;
+      font-family: var(--font-serif);
+      font-size: 20rem;
+      color: rgba(212, 175, 55, 0.03);
+      top: -100px;
+      left: 5%;
+      pointer-events: none;
+      line-height: 1;
+    }
+    .testimonials-slider {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 2rem 0;
+    }
+    .testimonials-slider::-webkit-scrollbar {
+      display: none;
+    }
+    .testimonial-card {
+      min-width: 400px;
+      flex: 1 0 30%;
+      scroll-snap-align: start;
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-gold);
+      padding: 3rem 2.5rem;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+    .testimonial-stars {
+      display: flex;
+      gap: 0.25rem;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+    .testimonial-quote {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--text-primary);
+      margin-bottom: 2rem;
+      line-height: 1.5;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .author-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      object-fit: cover;
+    }
+    .author-name {
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--gold);
+    }
+    .author-role {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .testimonials-nav {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+    .testimonials-nav-btn {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: transparent;
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-smooth);
+    }
+    .testimonials-nav-btn:hover {
+      background-color: var(--gold);
+      color: var(--bg-primary);
+      border-color: var(--gold);
+      box-shadow: 0 0 15px var(--gold-glow);
+    }
+    /* ==========================================
+       ADVANCED RESERVATION FORM
+       ========================================== */
+    .reservation {
+      padding: 8rem 0;
+      background-color: var(--bg-primary);
+      position: relative;
+    }
+    .reservation-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .reservation-visual {
+      position: relative;
+      border: 2px solid var(--border-gold);
+      padding: 1.5rem;
+      height: 580px;
+    }
+    .reservation-visual-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .reservation-visual-overlay {
+      position: absolute;
+      top: 1.5rem;
+      left: 1.5rem;
+      right: 1.5rem;
+      bottom: 1.5rem;
+      background: linear-gradient(to top, rgba(7, 6, 5, 0.9) 0%, rgba(7, 6, 5, 0.3) 50%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 3rem;
+    }
+    .reservation-visual-title {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .reservation-visual-desc {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+    }
+    .reservation-hours {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      padding-top: 1.5rem;
+    }
+    .reservation-hours li {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+    }
+    .reservation-hours li span:first-child {
+      color: var(--text-muted);
+    }
+    .reservation-hours li span:last-child {
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+    /* Reservation Card Form */
+    .reservation-form-container {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-gold);
+      padding: 3.5rem 3rem;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+      position: relative;
+    }
+    .reservation-form-header {
+      margin-bottom: 2.5rem;
+      text-align: center;
+    }
+    .reservation-form-header h3 {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+    .reservation-form-header p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+    .form-group-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+    .form-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .form-input {
+      width: 100%;
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-gold);
+      color: var(--text-primary);
+      padding: 1rem 1.25rem;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      transition: var(--transition-smooth);
+      outline: none;
+    }
+    .form-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 12px var(--gold-glow);
+    }
+    select.form-input {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23d4af37' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1.25rem center;
+      background-size: 16px;
+    }
+    .form-input::placeholder {
+      color: rgba(248, 246, 240, 0.25);
+    }
+    .reservation-btn {
+      width: 100%;
+      margin-top: 1rem;
+    }
+    /* Success state overlays */
+    .form-success-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-glass-heavy);
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 3rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition-smooth);
+    }
+    .form-success-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .success-icon {
+      color: var(--gold);
+      width: 80px;
+      height: 80px;
+      margin-bottom: 2rem;
+      filter: drop-shadow(0 0 10px var(--gold-glow));
+    }
+    .success-title {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .success-text {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+    }
+    /* ==========================================
+       FLOATING WHATSAPP BUTTON
+       ========================================== */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 2.5rem;
+      right: 2.5rem;
+      background-color: #25d366;
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+      z-index: 999;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      text-decoration: none;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.1) rotate(10deg);
+      box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6);
+    }
+    .whatsapp-float i {
+      width: 28px;
+      height: 28px;
+      stroke-width: 2;
+    }
+    .whatsapp-tooltip {
+      position: absolute;
+      right: 75px;
+      background-color: var(--bg-glass-heavy);
+      color: var(--gold);
+      border: 1px solid var(--border-gold);
+      backdrop-filter: blur(8px);
+      padding: 0.5rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateX(10px);
+      transition: var(--transition-smooth);
+    }
+    .whatsapp-float:hover .whatsapp-tooltip {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    /* ==========================================
+       FOOTER
+       ========================================== */
+    .footer {
+      background-color: #050403;
+      border-top: 1px solid var(--border-gold);
+      padding: 5rem 0 2rem 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 1fr;
+      gap: 5rem;
+      margin-bottom: 4rem;
+    }
+    .footer-brand h2 {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+    .footer-brand h2 span {
+      color: var(--gold);
+    }
+    .footer-brand p {
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      font-size: 0.9rem;
+    }
+    .social-links {
+      display: flex;
+      gap: 1rem;
+    }
+    .social-link {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      border: 1px solid var(--border-gold);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: var(--transition-smooth);
+    }
+    .social-link:hover {
+      color: var(--gold);
+      border-color: var(--gold);
+      box-shadow: 0 0 12px var(--gold-glow);
+      transform: translateY(-3px);
+    }
+    .footer-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .footer-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      transition: var(--transition-smooth);
+    }
+    .footer-links a:hover {
+      color: var(--gold);
+      padding-left: 5px;
+    }
+    .footer-newsletter p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+    .newsletter-form {
+      display: flex;
+      border: 1px solid var(--border-gold);
+      background-color: var(--bg-secondary);
+    }
+    .newsletter-form input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      padding: 1rem;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      outline: none;
+    }
+    .newsletter-form button {
+      background: var(--gold);
+      color: var(--bg-primary);
+      border: none;
+      padding: 0 1.5rem;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+    .newsletter-form button:hover {
+      background: var(--gold-light);
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(212, 175, 55, 0.08);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+    /* ==========================================
+       RESPONSIVE DESIGN MEDIA QUERIES
+       ========================================== */
+    @media (max-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        text-align: center;
+      }
+      .hero-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .hero-desc {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-image-wrapper {
+        order: -1;
+      }
+      .hero-img-frame {
+        max-width: 360px;
+        margin: 0 auto;
+      }
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+      }
+      .about-images {
+        height: 400px;
+        max-width: 600px;
+        width: 100%;
+        margin: 0 auto;
+      }
+      .bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 240px;
+      }
+      .bento-card.col-2 {
+        grid-column: span 1;
+      }
+      .reservation-grid {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+      }
+      .reservation-visual {
+        display: none;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+      }
+      .footer-brand {
+        grid-column: span 2;
+      }
+    }
+    @media (max-width: 768px) {
+      .navbar {
+        height: 80px;
+      }
+      .nav-links, .nav-actions .nav-btn {
+        display: none;
+      }
+      .hamburger {
+        display: flex;
+      }
+      .bento-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 220px;
+      }
+      .bento-card.row-2 {
+        grid-row: span 1;
+      }
+      .form-group-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      .footer-brand {
+        grid-column: span 1;
+      }
+      .testimonial-card {
+        min-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- STYLED GLASSMORPHISM HEADER -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="logo">
+        <!-- Elegant Golden Crown / Lotus Flower Icon -->
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L15 8L22 9L17 14L18.5 21L12 17.5L5.5 21L7 14L2 9L9 8L12 2Z"/>
+        </svg>
+        <span class="logo-text">Maharaja<span>Kitchen</span></span>
+      </a>
+      <!-- Horizontal Links for Desktop -->
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link-item active">Home</a></li>
+          <li><a href="#about" class="nav-link-item">About</a></li>
+          <li><a href="#menu" class="nav-link-item">Menu</a></li>
+          <li><a href="#branches" class="nav-link-item">Branches</a></li>
+          <li><a href="#contact" class="nav-link-item">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-gold nav-btn">Reserve Table</a>
+        <!-- Mobile Hamburger Toggle -->
+        <button class="hamburger" id="hamburger" aria-label="Toggle Navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <!-- MOBILE SIDE NAV MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul class="mobile-nav-links">
+      <li><a href="#home" class="mobile-link-item active">Home</a></li>
+      <li><a href="#about" class="mobile-link-item">About</a></li>
+      <li><a href="#menu" class="mobile-link-item">Menu</a></li>
+      <li><a href="#branches" class="mobile-link-item">Branches</a></li>
+      <li><a href="#contact" class="mobile-link-item">Contact</a></li>
+    </ul>
+    <div style="margin-top: 2rem;">
+      <a href="#contact" class="btn btn-gold" style="width:100%;" id="mobileReserveBtn">Reserve Table</a>
+    </div>
+  </div>
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+    <!-- Spinning Mandala Ornament Background -->
+    <svg class="hero-mandala-bg" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="0.3" stroke-dasharray="1,1"/>
+      <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="0.5" stroke-dasharray="2,3"/>
+      <path d="M50 5 L50 95 M5 50 L95 50 M18 18 L82 82 M18 82 L82 18" stroke="currentColor" stroke-width="0.2"/>
+      <!-- Decorative Petals -->
+      <path d="M50 50 C45 35, 45 15, 50 5 C55 15, 55 35, 50 50 Z" fill="none" stroke="currentColor" stroke-width="0.3" transform="rotate(0 50 50)"/>
+      <path d="M50 50 C45 35, 45 15, 50 5 C55 15, 55 35, 50 50 Z" fill="none" stroke="currentColor" stroke-width="0.3" transform="rotate(45 50 50)"/>
+      <path d="M50 50 C45 35, 45 15, 50 5 C55 15, 55 35, 50 50 Z" fill="none" stroke="currentColor" stroke-width="0.3" transform="rotate(90 50 50)"/>
+      <path d="M50 50 C45 35, 45 15, 50 5 C55 15, 55 35, 50 50 Z" fill="none" stroke="currentColor" stroke-width="0.3" transform="rotate(135 50 50)"/>
+      <path d="M50 50 C45 35, 45 15, 50 5 C55 15, 55 35, 50 50 Z" fill="none" stroke="currentColor" stroke-width="0.3" transform="rotate(180 50 50)"/>
+      <path d="M50 50 C45 35, 45 15, 50 5 C55 15, 55 35, 50 50 Z" fill="none" stroke="currentColor" stroke-width="0.3" transform="rotate(225 50 50)"/>
+      <path d="M50 50 C45 35, 45 15, 50 5 C55 15, 55 35, 50 50 Z" fill="none" stroke="currentColor" stroke-width="0.3" transform="rotate(270 50 50)"/>
+      <path d="M50 50 C45 35, 45 15, 50 5 C55 15, 55 35, 50 50 Z" fill="none" stroke="currentColor" stroke-width="0.3" transform="rotate(315 50 50)"/>
+    </svg>
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content reveal">
+          <div class="hero-badge">
+            <i data-lucide="sparkles"></i>
+            Fine Dining Gastronomy
+          </div>
+          <h1 class="hero-title">
+            The Golden Era of
+            <span>Indian Cuisine</span>
+          </h1>
+          <p class="hero-desc">
+            Embark on a culinary odyssey curated by master chefs. Indulge in heritage recipes transformed with contemporary luxury and exotic royal spices.
+          </p>
+          <div class="hero-btns">
+            <a href="#menu" class="btn btn-gold">Explore Menu</a>
+            <a href="#contact" class="btn btn-outline">Book A Table</a>
+          </div>
+        </div>
+        <div class="hero-image-wrapper reveal" style="transition-delay: 0.2s;">
+          <div class="hero-image-glow"></div>
+          <div class="hero-img-frame">
+            <!-- Premium food image -->
+            <img src="https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=1200" alt="Royal Indian Platter" class="hero-img">
+          </div>
+          <!-- Decorative badge -->
+          <div class="hero-decor-badge">
+            <div class="decor-circle">
+              <i data-lucide="award"></i>
+            </div>
+            <div>
+              <p>Michelin Rated</p>
+              <h4>Royal Taste</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- HERITAGE / ABOUT SECTION -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-images reveal">
+          <div class="about-img-box img1">
+            <img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&q=80&w=800" alt="Spices of India">
+          </div>
+          <div class="about-img-box img2">
+            <img src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&q=80&w=800" alt="Luxury Table Setup">
+          </div>
+        </div>
+        
+        <div class="about-content reveal" style="transition-delay: 0.2s;">
+          <span class="section-subtitle">Our Heritage</span>
+          <h2 class="section-title" style="text-align: left;">Crafting Royal <br><span>Flavors Since 1982</span></h2>
+          <div class="title-separator" style="margin: 0.5rem 0 2rem 0;"></div>
+          <p class="about-history">
+            "Gastronomy is a journey through history, memory, and flavor. At Maharaja, we cook not just to feed, but to capture the heritage of regional dynasties."
+          </p>
+          <p class="about-p">
+            Maharaja Kitchen brings to life the ancient cooking techniques from the royal Mughal court, the rich aromatic curries of Kashmir, and the vibrant coastal spices of Malabar. Every recipe is meticulously preserved and reimagined with premium ingredients like gold-leaf garnishing, Iranian saffron, and fresh shaved winter truffles.
+          </p>
+          <a href="#about" class="btn btn-outline">Read Our Story</a>
+          <div class="about-stats">
+            <div class="stat-card">
+              <h3>40+</h3>
+              <p>Years of Legacy</p>
+            </div>
+            <div class="stat-card">
+              <h3>15</h3>
+              <p>Master Chefs</p>
+            </div>
+            <div class="stat-card">
+              <h3>3</h3>
+              <p>Global Cities</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- BENTO-STYLE GRID SHOWCASE -->
+  <section class="showcase">
+    <div class="container">
+      <span class="section-subtitle">Exquisite Artistry</span>
+      <h2 class="section-title">Visual <span>Gastronomy</span></h2>
+      <div class="title-separator"></div>
+      <div class="bento-grid">
+        <!-- Bento Item 1: Large Saffron Accent -->
+        <div class="bento-card col-2 row-2 reveal">
+          <img src="https://images.unsplash.com/photo-1585938338392-50a599307c76?auto=format&fit=crop&q=80&w=1200" alt="Signature Spices">
+          <div class="bento-content">
+            <span class="bento-tag">Royal Secret</span>
+            <h3 class="bento-title">Hand-Ground Spices</h3>
+            <p class="bento-desc">Each spice is meticulously selected and stone-ground by hand at sunrise to preserve essential aromatic oils.</p>
+          </div>
+        </div>
+        <!-- Bento Item 2: Small Accent -->
+        <div class="bento-card reveal" style="transition-delay: 0.1s;">
+          <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&q=80&w=600" alt="Clay Oven Cooking">
+          <div class="bento-content">
+            <span class="bento-tag">Heritage Technique</span>
+            <h3 class="bento-title">Clay Tandoor</h3>
+            <p class="bento-desc">Smoked using organic applewood in intense 400°C clay chambers.</p>
+          </div>
+        </div>
+        <!-- Bento Item 3: Tall Vertical Accent -->
+        <div class="bento-card row-2 reveal" style="transition-delay: 0.2s;">
+          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=800" alt="Luxury Plating">
+          <div class="bento-content">
+            <span class="bento-tag">Culinary Design</span>
+            <h3 class="bento-title">The Art of Plating</h3>
+            <p class="bento-desc">Creating multi-sensory experiences through colors, shapes, and structural design that mimic Indian architectural marvels.</p>
+          </div>
+        </div>
+        <!-- Bento Item 4: Wide Accent -->
+        <div class="bento-card col-2 reveal" style="transition-delay: 0.3s;">
+          <img src="https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=1000" alt="Exquisite Banquet">
+          <div class="bento-content">
+            <span class="bento-tag">Private Dining</span>
+            <h3 class="bento-title">The Maharaja Feast</h3>
+            <p class="bento-desc">An exclusive 9-course tasting menu paired with curated reserve wines, served by private stewards.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- MODERN MENU SECTION (3D HOVER CARDS) -->
+  <section class="menu-section" id="menu">
+    <div class="container">
+      <span class="section-subtitle">Exquisite Selection</span>
+      <h2 class="section-title">The Royal <span>Menu</span></h2>
+      <div class="title-separator"></div>
+      <!-- Filters -->
+      <div class="menu-filters reveal">
+        <button class="filter-btn active" data-filter="all">All Dishes</button>
+        <button class="filter-btn" data-filter="appetizer">Appetizers</button>
+        <button class="filter-btn" data-filter="main">Mains</button>
+        <button class="filter-btn" data-filter="dessert">Desserts</button>
+        <button class="filter-btn" data-filter="signature">Signature</button>
+      </div>
+      <!-- Grid of 3D Cards -->
+      <div class="menu-grid">
+        <!-- Card 1 -->
+        <div class="tilt-card-container reveal" data-category="signature main">
+          <div class="menu-card">
+            <div class="menu-card-image">
+              <span class="menu-card-badge">Signature</span>
+              <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&q=80&w=600" alt="Royal Saffron Biryani">
+            </div>
+            <div class="menu-card-details">
+              <div class="menu-card-header">
+                <h3 class="menu-card-title">Gold Leaf Biryani</h3>
+                <span class="menu-card-price">$48</span>
+              </div>
+              <p class="menu-card-desc">Fragrant aged basmati rice cooked with organic Kashmiri saffron, tender lamb, and layers of 24-karat gold leaf.</p>
+              <div class="menu-card-footer">
+                <div class="menu-card-rating">
+                  <i data-lucide="star" style="fill: currentColor;"></i>
+                  <i data-lucide="star" style="fill: currentColor;"></i>
+                  <i data-lucide="star" style="fill: currentColor;"></i>
+                  <i data-lucide="star" style="fill: currentColor;"></i>
+                  <i data-lucide="star" style="fill: currentColor;"></i>
+                </div>
+                <button class="add-to-cart">
+                  Order Now
+                  <i data-lucide="arrow-up-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="tilt-card-container reveal" data-category="main" style="transition-delay: 0.1s;">
+          <div class="menu-card">
+            <div class="menu-card-image">
+              <span class="menu-card-badge">Imperial</span>
+              <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&q=80&w=600" alt="Truffle Butter Chicken">
+            </div>
+            <div class="menu-card-details">
+              <div class="menu-card-header">
+                <h3 class="menu-card-title">Truffle Butter Chicken</h3>
+                <span class="menu-card-price">$38</span>
+              </div>
+              <p class="menu-card-desc">Charcoal-grilled tandoori chicken simmered in an indulgent tomato-butter sauce, enhanced with black truffle shavings.</p>
+              <div class="menu-card-footer">
+                <div class="menu-card-rating">
+                  <i data-lucide="star" style="fill: currentColor;"></i>
+                  <i data-lucide="star" style="fill: currentColor;"></i>
+                  <i data-lucide="star" style="fill: currentColor;"></i>
+                  <i data-lucide="star" style="fill: currentColor;"></i>
+                  <i data-lucide="star" style="fill: currentColor;"></i>
+                </div>
+                <button class="add-to-cart">
+                  Order Now
+                  <i data-lucide="arrow-up-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="tilt-card-container reveal" data-category="appetizer" style="transition-delay: 0.2s;">
+          <div class="menu-card">
+            <div class="menu-card-image">
+              <span class="menu-card-badge">Delicacy</span>
+              <img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&q=80&w=600" alt="Paneer Tikka">
+            </div>
+            <div class="menu-card-details">
+              <div class="menu-card-header">
+                <h3 class="menu-card-title">Smoked Paneer Tikka</h3>
+                <span class="menu-card-price">$26</span>
+              </div>
+              <p class="menu-card-desc">Organic house-pressed paneer cubes marinated in yogurt and yellow chili, hot-smoked with hickory chips under glass.</p>
+              <div class="menu-card-footer">
+                <div class="menu-card-rating">
+                  <i data-lucide="star" style="fill: currentColor;"></i>
+                  <i data-lucide="star" style="fill: currentColor;"></i>
+                  <i data-lucide="star" style="fill: currentColor;"></i>
+                  <i data-lucide="star" style="fill: currentColor;"></i>
+                  <i data-lucide="star"></i>
+                </div>
+                <button class="add-to-cart">
+                  Order Now
+                  <i data-lucide="arrow-up-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Card 4 -->
+        <div class="tilt-card-container reveal" data-category="dessert" style="transition-delay: 0.3s;">
+          <div class="menu-card">
+            <div class="menu-card-image">
+              <span class="menu-card-badge">Deconstructed</span>
+              <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&q=80&w=600" alt="Rose Rasmalai">
+            </div>
+            <div class="menu-card-details">
+              <div class="menu-card-header">
+                <h3 class="menu-card-title">Saffron Rasmalai</h3>
+                <span class="menu-card-price">$22</span>
+              </div>
+              <p class="menu-card-desc">Soft cottage cheese patties steeped in thickened cardamom-infused milk, finished with pistachio soil and organic rose mist.</p>
+              <div class="menu-card-footer">
+                <div class="menu-card-rating">
+                  <i data-lucide="star" style="fill: currentColor;"></i>
+                  <i data-lucide="star" style="fill: currentColor;"></i>
+                  <i data-lucide="star" style="fill: currentColor;"></i>
+                  <i data-lucide="star" style="fill: currentColor;"></i>
+                  <i data-lucide="star" style="fill: currentColor;"></i>
+                </div>
+                <button class="add-to-cart">
+                  Order Now
+                  <i data-lucide="arrow-up-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Card 5 -->
+        <div class="tilt-card-container reveal" data-category="appetizer">
+          <div class="menu-card">
+            <div class="menu-card-image">
+              <span class="menu-card-badge">Crisp</span>
+              <img src="https://images.unsplash.com/photo-1601050690597-df056fb4ce78?auto=format&fit=crop&q=80&w=600" alt="Heritage Samosas">
+            </div>
+            <div class="menu-card-details">
+              <div class="menu-card-header">
+                <h3 class="menu-card-title">Deconstructed Samosa</h3>
+                <span class="menu-card-price">$20</span>
+              </div>
+              <p class="menu-card-desc">Crispy phyllo pastry tart filled with spiced heritage potatoes, accompanied by nitrogen tamarind air and mint spheres.</p>
+              <div class="menu-card-footer">
+                <div class="menu-card-rating">
+                  <i data-lucide="star" style="fill: currentColor;"></i>
+                  <i data-lucide="star" style="fill: currentColor;"></i>
+                  <i data-lucide="star" style="fill: currentColor;"></i>
+                  <i data-lucide="star" style="fill: currentColor;"></i>
+                  <i data-lucide="star"></i>
+                </div>
+                <button class="add-to-cart">
+                  Order Now
+                  <i data-lucide="arrow-up-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Card 6 -->
+        <div class="tilt-card-container reveal" data-category="signature main" style="transition-delay: 0.1s;">
+          <div class="menu-card">
+            <div class="menu-card-image">
+              <span class="menu-card-badge">Ocean</span>
+              <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&q=80&w=600" alt="Saffron Lobster">
+            </div>
+            <div class="menu-card-details">
+              <div class="menu-card-header">
+                <h3 class="menu-card-title">Saffron Lobster</h3>
+                <span class="menu-card-price">$58</span>
+              </div>
+              <p class="menu-card-desc">Maine lobster tail cooked in an aromatic coastal sauce with fresh turmeric, coconut cream, and infused orange peel.</p>
+              <div class="menu-card-footer">
+                <div class="menu-card-rating">
+                  <i data-lucide="star" style="fill: currentColor;"></i>
+                  <i data-lucide="star" style="fill: currentColor;"></i>
+                  <i data-lucide="star" style="fill: currentColor;"></i>
+                  <i data-lucide="star" style="fill: currentColor;"></i>
+                  <i data-lucide="star" style="fill: currentColor;"></i>
+                </div>
+                <button class="add-to-cart">
+                  Order Now
+                  <i data-lucide="arrow-up-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- BRANCH LOCATIONS SECTION -->
+  <section class="branches" id="branches">
+    <div class="container">
+      <span class="section-subtitle">Find Us Globally</span>
+      <h2 class="section-title">Our <span>Branches</span></h2>
+      <div class="title-separator"></div>
+      <div class="branches-grid">
+        <!-- Mumbai -->
+        <div class="branch-card reveal">
+          <h3 class="branch-city">Mumbai</h3>
+          <ul class="branch-info-list">
+            <li class="branch-info-item">
+              <i data-lucide="map-pin"></i>
+              <span>Taj Mahal Palace Hotel, Apollo Bunder, Colaba, Mumbai 400001</span>
+            </li>
+            <li class="branch-info-item">
+              <i data-lucide="phone"></i>
+              <span>+91 22 6665 3366</span>
+            </li>
+            <li class="branch-info-item">
+              <i data-lucide="mail"></i>
+              <span>mumbai@maharajakitchen.com</span>
+            </li>
+          </ul>
+          <a href="#contact" class="btn btn-outline branch-btn">Select Location</a>
+        </div>
+        <!-- Delhi -->
+        <div class="branch-card reveal" style="transition-delay: 0.1s;">
+          <h3 class="branch-city">New Delhi</h3>
+          <ul class="branch-info-list">
+            <li class="branch-info-item">
+              <i data-lucide="map-pin"></i>
+              <span>Chanakyapuri Diplomatic Enclave, New Delhi 110021</span>
+            </li>
+            <li class="branch-info-item">
+              <i data-lucide="phone"></i>
+              <span>+91 11 2611 0202</span>
+            </li>
+            <li class="branch-info-item">
+              <i data-lucide="mail"></i>
+              <span>delhi@maharajakitchen.com</span>
+            </li>
+          </ul>
+          <a href="#contact" class="btn btn-outline branch-btn">Select Location</a>
+        </div>
+        <!-- London -->
+        <div class="branch-card reveal" style="transition-delay: 0.2s;">
+          <h3 class="branch-city">London</h3>
+          <ul class="branch-info-list">
+            <li class="branch-info-item">
+              <i data-lucide="map-pin"></i>
+              <span>15 Bruton Place, Mayfair, London W1J 6NP</span>
+            </li>
+            <li class="branch-info-item">
+              <i data-lucide="phone"></i>
+              <span>+44 20 7409 7788</span>
+            </li>
+            <li class="branch-info-item">
+              <i data-lucide="mail"></i>
+              <span>london@maharajakitchen.com</span>
+            </li>
+          </ul>
+          <a href="#contact" class="btn btn-outline branch-btn">Select Location</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- CUSTOMER TESTIMONIALS SECTION -->
+  <section class="testimonials">
+    <div class="container">
+      <span class="section-subtitle">Guest Reviews</span>
+      <h2 class="section-title">Palace <span>Endorsements</span></h2>
+      <div class="title-separator"></div>
+      <!-- Testimonial slider -->
+      <div class="testimonials-slider reveal" id="testimonialSlider">
+        <!-- Review 1 -->
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i data-lucide="star" style="fill: currentColor;"></i>
+            <i data-lucide="star" style="fill: currentColor;"></i>
+            <i data-lucide="star" style="fill: currentColor;"></i>
+            <i data-lucide="star" style="fill: currentColor;"></i>
+            <i data-lucide="star" style="fill: currentColor;"></i>
+          </div>
+          <p class="testimonial-quote">
+            "The Saffron Lobster is simply life-changing. The combination of delicate local spices and absolute luxury plating took us right to the royal banquets of Awadh."
+          </p>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=150" alt="Lady Evelyn Vance" class="author-avatar">
+            <div>
+              <h4 class="author-name">Lady Evelyn Vance</h4>
+              <p class="author-role">Luxury Travel Critic</p>
+            </div>
+          </div>
+        </div>
+        <!-- Review 2 -->
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i data-lucide="star" style="fill: currentColor;"></i>
+            <i data-lucide="star" style="fill: currentColor;"></i>
+            <i data-lucide="star" style="fill: currentColor;"></i>
+            <i data-lucide="star" style="fill: currentColor;"></i>
+            <i data-lucide="star" style="fill: currentColor;"></i>
+          </div>
+          <p class="testimonial-quote">
+            "An unmatched fine dining experience. The 3D menu styling matches the interactive culinary design. Maharaja Kitchen has truly elevated modern Indian dining to a high art."
+          </p>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150" alt="Vikram Chatwal" class="author-avatar">
+            <div>
+              <h4 class="author-name">Vikram Chatwal</h4>
+              <p class="author-role">Culinary Journalist</p>
+            </div>
+          </div>
+        </div>
+        <!-- Review 3 -->
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i data-lucide="star" style="fill: currentColor;"></i>
+            <i data-lucide="star" style="fill: currentColor;"></i>
+            <i data-lucide="star" style="fill: currentColor;"></i>
+            <i data-lucide="star" style="fill: currentColor;"></i>
+            <i data-lucide="star" style="fill: currentColor;"></i>
+          </div>
+          <p class="testimonial-quote">
+            "We reserved the Private Dining Suite for our anniversary. The service was impeccable, and the gold-leaf biryani left our guests completely mesmerized. Absolutely outstanding."
+          </p>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150" alt="Sir Richard Bradley" class="author-avatar">
+            <div>
+              <h4 class="author-name">Sir Richard Bradley</h4>
+              <p class="author-role">Executive Patron</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Navigation Arrows -->
+      <div class="testimonials-nav">
+        <button class="testimonials-nav-btn" id="sliderPrev" aria-label="Previous review">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <button class="testimonials-nav-btn" id="sliderNext" aria-label="Next review">
+          <i data-lucide="chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+  <!-- ADVANCED RESERVATION & CONTACT SECTION -->
+  <section class="reservation" id="contact">
+    <div class="container">
+      <div class="reservation-grid">
+        
+        <!-- Left Column: Branding / Info -->
+        <div class="reservation-visual reveal">
+          <img src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&q=80&w=1000" alt="Table Reservation Setting" class="reservation-visual-img">
+          <div class="reservation-visual-overlay">
+            <h3 class="reservation-visual-title">Reserve The Royal Table</h3>
+            <p class="reservation-visual-desc">
+              Secure your dining suite. Due to high demand for private banquets, we recommend reserving at least 48 hours in advance.
+            </p>
+            <ul class="reservation-hours">
+              <li>
+                <span>Monday - Thursday</span>
+                <span>12:00 PM - 11:00 PM</span>
+              </li>
+              <li>
+                <span>Friday - Saturday</span>
+                <span>12:00 PM - 12:00 AM</span>
+              </li>
+              <li>
+                <span>Sunday Brunch</span>
+                <span>11:30 AM - 4:00 PM</span>
+              </li>
+              <li>
+                <span>Sunday Dinner</span>
+                <span>6:00 PM - 10:30 PM</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <!-- Right Column: Interactive Form -->
+        <div class="reservation-form-container reveal" style="transition-delay: 0.2s;">
+          <!-- Success Overlay -->
+          <div class="form-success-overlay" id="formSuccessOverlay">
+            <svg class="success-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            <h4 class="success-title">Reservation Requested</h4>
+            <p class="success-text">
+              Thank you, <strong id="successGuestName">Guest</strong>. A royal steward has been assigned to verify details and will text a confirmation to <strong id="successGuestPhone">your phone number</strong> shortly.
+            </p>
+            <button class="btn btn-gold" id="closeSuccessBtn">Make Another Booking</button>
+          </div>
+          <!-- Form Header -->
+          <div class="reservation-form-header">
+            <h3>Online Reservation</h3>
+            <p>Direct live booking with immediate steward assignment</p>
+          </div>
+          <form id="bookingForm" novalidate>
+            <!-- Name & Email -->
+            <div class="form-group-row">
+              <div class="form-group">
+                <label class="form-label" for="guestName">Full Name</label>
+                <input type="text" id="guestName" class="form-input" placeholder="Your name" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="guestPhone">Phone Number</label>
+                <input type="tel" id="guestPhone" class="form-input" placeholder="Phone with country code" required>
+              </div>
+            </div>
+            <!-- Email (Single Row) -->
+            <div class="form-group">
+              <label class="form-label" for="guestEmail">Email Address</label>
+              <input type="email" id="guestEmail" class="form-input" placeholder="yourname@domain.com" required>
+            </div>
+            <!-- Guests & Location -->
+            <div class="form-group-row">
+              <div class="form-group">
+                <label class="form-label" for="locationSelect">Select Branch</label>
+                <select id="locationSelect" class="form-input" required>
+                  <option value="" disabled selected>Choose branch</option>
+                  <option value="Mumbai">Mumbai (Taj Palace)</option>
+                  <option value="New Delhi">New Delhi (Diplomatic Enclave)</option>
+                  <option value="London">London (Mayfair)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="guestCount">Number of Guests</label>
+                <select id="guestCount" class="form-input" required>
+                  <option value="" disabled selected>Number of diners</option>
+                  <option value="1">1 Person</option>
+                  <option value="2">2 People</option>
+                  <option value="3-4">3 - 4 People</option>
+                  <option value="5-6">5 - 6 People</option>
+                  <option value="7+">7+ (Private Suite)</option>
+                </select>
+              </div>
+            </div>
+            <!-- Date & Time -->
+            <div class="form-group-row">
+              <div class="form-group">
+                <label class="form-label" for="bookingDate">Date</label>
+                <input type="date" id="bookingDate" class="form-input" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="bookingTime">Time</label>
+                <select id="bookingTime" class="form-input" required>
+                  <option value="" disabled selected>Choose seating</option>
+                  <option value="12:00 PM">12:00 PM (Lunch)</option>
+                  <option value="1:30 PM">1:30 PM (Lunch)</option>
+                  <option value="3:00 PM">3:00 PM (High Tea)</option>
+                  <option value="6:00 PM">6:00 PM (Sunset Dinner)</option>
+                  <option value="8:00 PM">8:00 PM (Prime Dinner)</option>
+                  <option value="10:00 PM">10:00 PM (Late Dinner)</option>
+                </select>
+              </div>
+            </div>
+            <!-- Special Requests -->
+            <div class="form-group">
+              <label class="form-label" for="guestMessage">Special Instructions</label>
+              <textarea id="guestMessage" class="form-input" rows="3" placeholder="Dietary restrictions, anniversary details, private dining room requests..."></textarea>
+            </div>
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-gold reservation-btn" id="submitBookingBtn">
+              Confirm Reservation Request
+              <i data-lucide="check-circle-2"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a href="https://wa.me/912266653366?text=Hello%20Maharaja%20Kitchen,%20I'd%20like%20to%20inquire%20about%20booking%20a%20private%20dining%20suite." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat with a steward on WhatsApp">
+    <i data-lucide="message-circle"></i>
+    <span class="whatsapp-tooltip">Chat with steward</span>
+  </a>
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Logo & Story -->
+        <div class="footer-brand">
+          <h2>Maharaja<span>Kitchen</span></h2>
+          <p>
+            Preserving regional culinary histories and reimagining them for the modern epoch. Experience fine dining gastronomy crafted for royal palates.
+          </p>
+          <div class="social-links">
+            <a href="https://instagram.com" class="social-link" aria-label="Instagram">
+              <i data-lucide="instagram"></i>
+            </a>
+            <a href="https://facebook.com" class="social-link" aria-label="Facebook">
+              <i data-lucide="facebook"></i>
+            </a>
+            <a href="https://youtube.com" class="social-link" aria-label="YouTube">
+              <i data-lucide="youtube"></i>
+            </a>
+            <a href="https://twitter.com" class="social-link" aria-label="Twitter">
+              <i data-lucide="twitter"></i>
+            </a>
+          </div>
+        </div>
+        <!-- Links -->
+        <div>
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">Heritage</a></li>
+            <li><a href="#menu">Royal Menu</a></li>
+            <li><a href="#branches">Branches</a></li>
+            <li><a href="#contact">Reservations</a></li>
+          </ul>
+        </div>
+        <!-- Newsletter -->
+        <div class="footer-newsletter">
+          <h4 class="footer-title">Imperial Newsletter</h4>
+          <p>Subscribe to receive invitations to private wine pairing galas, seasonal tasting menus, and royal cooking masterclasses.</p>
+          <form class="newsletter-form" id="newsletterForm" onsubmit="event.preventDefault(); alert('Thank you for subscribing to the Maharaja Imperial updates.'); this.reset();">
+            <input type="email" placeholder="Enter email address" required aria-label="Newsletter email input">
+            <button type="submit">
+              <i data-lucide="arrow-right"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+      <!-- Copyright -->
+      <div class="footer-bottom">
+        <p>&copy; 2026 Maharaja Kitchen Ltd. All Rights Reserved. Crafted for Fine Gastronomy.</p>
+        <p style="display:flex; gap:1.5rem;">
+          <a href="#home" style="color:inherit; text-decoration:none;">Privacy Policy</a>
+          <a href="#home" style="color:inherit; text-decoration:none;">Terms & Conditions</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+  <!-- INTERACTIVE JAVASCRIPT -->
+  <script>
+    // ==========================================
+    // INITIALIZE ICONS
+    // ==========================================
+    lucide.createIcons();
+    // Set default date picker to tomorrow
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const dateInput = document.getElementById('bookingDate');
+    if (dateInput) {
+      dateInput.min = tomorrow.toISOString().split('T')[0];
+      dateInput.value = tomorrow.toISOString().split('T')[0];
+    }
+    // ==========================================
+    // STICKY GLASSMORPHISM NAVBAR
+    // ==========================================
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+    // ==========================================
+    // MOBILE NAVBAR MENU TOGGLE
+    // ==========================================
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileLinks = document.querySelectorAll('.mobile-link-item');
+    const mobileReserveBtn = document.getElementById('mobileReserveBtn');
+    function toggleMobileMenu() {
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('open');
+    }
+    hamburger.addEventListener('click', toggleMobileMenu);
+    // Close menu when clicking link
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', toggleMobileMenu);
+    });
+    if (mobileReserveBtn) {
+      mobileReserveBtn.addEventListener('click', toggleMobileMenu);
+    }
+    // ==========================================
+    // ACTIVE NAVBAR LINKS & SCROLL REVEAL (INTERSECTION OBSERVER)
+    // ==========================================
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-link-item');
+    const mobLinks = document.querySelectorAll('.mobile-link-item');
+    // Options for active highlight scroll spy
+    const activeSectionOptions = {
+      root: null,
+      threshold: 0.35, // Trigger when 35% of the section is visible
+      rootMargin: "-80px 0px 0px 0px" // Account for header height
+    };
+    const activeSectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const currentId = entry.target.getAttribute('id');
+          
+          // Update desktop links
+          navLinks.forEach(link => {
+            if (link.getAttribute('href') === `#${currentId}`) {
+              link.classList.add('active');
+            } else {
+              link.classList.remove('active');
+            }
+          });
+          // Update mobile links
+          mobLinks.forEach(link => {
+            if (link.getAttribute('href') === `#${currentId}`) {
+              link.classList.add('active');
+            } else {
+              link.classList.remove('active');
+            }
+          });
+        }
+      });
+    }, activeSectionOptions);
+    sections.forEach(section => {
+      activeSectionObserver.observe(section);
+    });
+    // Scroll Reveal Intersection Observer
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          // Unobserve after revealing to prevent repeated trigger
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      root: null,
+      threshold: 0.1,
+      rootMargin: "0px 0px -50px 0px"
+    });
+    revealElements.forEach(el => {
+      revealObserver.observe(el);
+    });
+    // ==========================================
+    // MENU CATEGORY FILTERING
+    // ==========================================
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const menuCards = document.querySelectorAll('.tilt-card-container');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Update active button state
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filterValue = btn.getAttribute('data-filter');
+        menuCards.forEach(card => {
+          const categories = card.getAttribute('data-category').split(' ');
+          
+          if (filterValue === 'all' || categories.includes(filterValue)) {
+            card.style.display = 'block';
+            setTimeout(() => {
+              card.style.opacity = '1';
+              card.style.transform = 'scale(1)';
+            }, 50);
+          } else {
+            card.style.opacity = '0';
+            card.style.transform = 'scale(0.8)';
+            setTimeout(() => {
+              card.style.display = 'none';
+            }, 400); // match standard transition speed
+          }
+        });
+      });
+    });
+    // ==========================================
+    // 3D TILT EFFECT ON CARDS
+    // ==========================================
+    const tiltCards = document.querySelectorAll('.menu-card');
+    tiltCards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        
+        // Mouse coordinate relative to the card bounds
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        // Calculate percentages
+        const px = x / rect.width;
+        const py = y / rect.height;
+        
+        // Rotation limit (+/- 12 deg)
+        const rotationLimit = 12;
+        
+        // Set variables to manipulate with CSS transform
+        const rx = ((py - 0.5) * -rotationLimit).toFixed(2);
+        const ry = ((px - 0.5) * rotationLimit).toFixed(2);
+        
+        card.style.setProperty('--rx', `${rx}deg`);
+        card.style.setProperty('--ry', `${ry}deg`);
+        card.style.setProperty('--mx', `${px * 100}%`);
+        card.style.setProperty('--my', `${py * 100}%`);
+      });
+      card.addEventListener('mouseleave', () => {
+        // Reset tilt on mouse leave with smooth transition
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+      });
+    });
+    // ==========================================
+    // TESTIMONIALS SLIDER NAVIGATION
+    // ==========================================
+    const slider = document.getElementById('testimonialSlider');
+    const prevBtn = document.getElementById('sliderPrev');
+    const nextBtn = document.getElementById('sliderNext');
+    if (slider && prevBtn && nextBtn) {
+      prevBtn.addEventListener('click', () => {
+        const cardWidth = slider.querySelector('.testimonial-card').offsetWidth;
+        slider.scrollBy({
+          left: -(cardWidth + 32), // Width + Gap (2rem = 32px)
+          behavior: 'smooth'
+        });
+      });
+      nextBtn.addEventListener('click', () => {
+        const cardWidth = slider.querySelector('.testimonial-card').offsetWidth;
+        slider.scrollBy({
+          left: cardWidth + 32,
+          behavior: 'smooth'
+        });
+      });
+    }
+    // ==========================================
+    // ADVANCED RESERVATION FORM SUBMISSION
+    // ==========================================
+    const bookingForm = document.getElementById('bookingForm');
+    const successOverlay = document.getElementById('formSuccessOverlay');
+    const closeSuccessBtn = document.getElementById('closeSuccessBtn');
+    const submitBtn = document.getElementById('submitBookingBtn');
+    if (bookingForm && successOverlay) {
+      bookingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        // Basic inputs
+        const name = document.getElementById('guestName').value.trim();
+        const phone = document.getElementById('guestPhone').value.trim();
+        const email = document.getElementById('guestEmail').value.trim();
+        const branch = document.getElementById('locationSelect').value;
+        const guests = document.getElementById('guestCount').value;
+        const date = document.getElementById('bookingDate').value;
+        const time = document.getElementById('bookingTime').value;
+        // Custom validation check
+        if (!name || !phone || !email || !branch || !guests || !date || !time) {
+          alert("Please fill out all the required dining coordinates.");
+          return;
+        }
+        // Animated submission simulation
+        submitBtn.innerHTML = `Securing Table... <svg class="spinner" viewBox="0 0 50 50" style="width: 20px; height: 20px; animation: rotate 1.5s linear infinite; margin-left: 0.5rem; display: inline-block; stroke: currentColor; stroke-width: 4; fill: none; stroke-linecap: round;"><circle cx="25" cy="25" r="20"></circle></svg>`;
+        submitBtn.style.pointerEvents = 'none';
+        // Add spinner rotation animation dynamically if not present in CSS
+        if (!document.getElementById('spinner-style')) {
+          const style = document.createElement('style');
+          style.id = 'spinner-style';
+          style.innerHTML = `@keyframes rotate { 100% { transform: rotate(360deg); } }`;
+          document.head.appendChild(style);
+        }
+        setTimeout(() => {
+          // Fill success data
+          document.getElementById('successGuestName').textContent = name;
+          document.getElementById('successGuestPhone').textContent = phone;
+          
+          // Display success overlay
+          successOverlay.classList.add('active');
+          
+          // Reset button state
+          submitBtn.innerHTML = `Confirm Reservation Request <i data-lucide="check-circle-2"></i>`;
+          lucide.createIcons();
+          submitBtn.style.pointerEvents = 'auto';
+        }, 1800);
+      });
+      if (closeSuccessBtn) {
+        closeSuccessBtn.addEventListener('click', () => {
+          successOverlay.classList.remove('active');
+          bookingForm.reset();
+          // Reset default tomorrow date
+          if (dateInput) {
+            dateInput.value = tomorrow.toISOString().split('T')[0];
+          }
+        });
+      }
+    }
+  </script>
+</body>
+</html>
